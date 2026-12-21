@@ -6,14 +6,16 @@
     <title>Tadiya Brown | Software Engineering Portfolio</title>
     <style>
         :root {
-            --bg: #0f172a;
-            --surface: #1e293b;
-            --surface-hover: #334155;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --accent: #38bdf8;
-            --accent-glow: rgba(56, 189, 248, 0.15);
-            --border: #334155;
+            --bg: #faf7f2;              /* Warm cream / beige background */
+            --surface: #ffffff;         /* Crisp white cards */
+            --text-main: #2d3748;       /* Soft charcoal text */
+            --text-muted: #64748b;      /* Muted slate secondary text */
+            --accent-blue: #5b84b1;     /* Soft dusty blue (primary buttons & links) */
+            --accent-pink: #e18d96;     /* Blush rose (photo border & highlights) */
+            --pink-tint: #fdf2f4;       /* Soft blush pill background */
+            --sage-green: #4a7c59;      /* Sage green (live badge & tech tags) */
+            --sage-tint: #eef5f0;       /* Soft sage pill background */
+            --tan-border: #e6dfd5;      /* Warm tan card borders */
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
@@ -22,7 +24,7 @@
             color: var(--text-main);
             line-height: 1.6;
         }
-        a { color: var(--accent); text-decoration: none; }
+        a { color: var(--accent-blue); text-decoration: none; }
         .container { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
 
         /* Navigation */
@@ -31,63 +33,79 @@
             justify-content: space-between;
             align-items: center;
             padding: 1.5rem 0;
-            border-bottom: 1px solid var(--border);
+            border-bottom: 1px solid var(--tan-border);
         }
         .logo { font-weight: 700; font-size: 1.15rem; color: var(--text-main); letter-spacing: -0.5px; }
         .nav-links { display: flex; gap: 1.5rem; font-size: 0.95rem; }
-        .nav-links a { color: var(--text-muted); transition: color 0.2s; }
-        .nav-links a:hover { color: var(--text-main); }
+        .nav-links a { color: var(--text-muted); font-weight: 500; transition: color 0.2s; }
+        .nav-links a:hover { color: var(--accent-blue); }
 
         /* Hero Section */
-        .hero { padding: 4.5rem 0 3.5rem; }
+        .hero { padding: 4rem 0 3rem; }
+        .hero-flex {
+            display: flex;
+            align-items: center;
+            gap: 2.25rem;
+        }
+        .profile-pic {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--accent-pink);
+            box-shadow: 0 8px 24px rgba(225, 141, 150, 0.25);
+            flex-shrink: 0;
+        }
         .badge {
             display: inline-block;
-            background: var(--accent-glow);
-            color: var(--accent);
-            border: 1px solid rgba(56, 189, 248, 0.3);
-            padding: 0.3rem 0.85rem;
+            background: var(--pink-tint);
+            color: #b85d68;
+            border: 1px solid rgba(225, 141, 150, 0.45);
+            padding: 0.35rem 0.9rem;
             border-radius: 999px;
             font-size: 0.82rem;
             font-weight: 600;
-            margin-bottom: 1.25rem;
+            margin-bottom: 1rem;
         }
-        .hero h1 { font-size: 2.75rem; line-height: 1.15; letter-spacing: -1px; margin-bottom: 1rem; }
-        .hero p { font-size: 1.12rem; color: var(--text-muted); max-width: 650px; margin-bottom: 2rem; }
-        .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .hero h1 { font-size: 2.6rem; line-height: 1.15; letter-spacing: -1px; margin-bottom: 0.85rem; color: var(--text-main); }
+        .hero p { font-size: 1.08rem; color: var(--text-muted); max-width: 640px; margin-bottom: 1.75rem; }
+        .hero-buttons { display: flex; gap: 0.9rem; flex-wrap: wrap; }
         .btn {
-            padding: 0.75rem 1.4rem;
+            padding: 0.72rem 1.35rem;
             border-radius: 8px;
             font-weight: 600;
-            font-size: 0.95rem;
+            font-size: 0.93rem;
             transition: transform 0.15s, opacity 0.2s;
             display: inline-block;
         }
         .btn:hover { transform: translateY(-1px); opacity: 0.92; }
-        .btn-primary { background: var(--accent); color: #0f172a; }
-        .btn-secondary { background: var(--surface); color: var(--text-main); border: 1px solid var(--border); }
+        .btn-primary { background: var(--accent-blue); color: #ffffff; }
+        .btn-secondary { background: var(--surface); color: var(--text-main); border: 1px solid var(--tan-border); }
 
         /* Sections */
-        section { padding: 2.5rem 0; }
-        .section-title { font-size: 1.4rem; margin-bottom: 1.5rem; letter-spacing: -0.5px; }
+        section { padding: 2.25rem 0; }
+        .section-title { font-size: 1.4rem; margin-bottom: 1.35rem; letter-spacing: -0.5px; color: var(--text-main); }
 
         /* Skills Grid */
         .skills-grid { display: flex; flex-wrap: wrap; gap: 0.65rem; }
         .skill-tag {
             background: var(--surface);
-            border: 1px solid var(--border);
-            padding: 0.45rem 0.9rem;
-            border-radius: 6px;
+            border: 1px solid var(--tan-border);
+            padding: 0.45rem 0.95rem;
+            border-radius: 8px;
             font-size: 0.88rem;
             color: var(--text-main);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.03);
         }
 
         /* Project Cards */
         .project-card {
             background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 1.75rem;
+            border: 1px solid var(--tan-border);
+            border-radius: 14px;
+            padding: 1.85rem;
             margin-bottom: 1.5rem;
+            box-shadow: 0 4px 16px rgba(45, 55, 72, 0.04);
         }
         .project-header {
             display: flex;
@@ -99,48 +117,70 @@
         }
         .project-header h3 { font-size: 1.3rem; color: var(--text-main); }
         .status-live {
-            background: rgba(16, 185, 129, 0.15);
-            color: #34d399;
+            background: var(--sage-tint);
+            color: var(--sage-green);
+            border: 1px solid rgba(74, 124, 89, 0.25);
             font-size: 0.78rem;
             font-weight: 700;
-            padding: 0.25rem 0.65rem;
+            padding: 0.25rem 0.7rem;
             border-radius: 999px;
         }
         .status-wip {
-            background: rgba(251, 191, 36, 0.15);
-            color: #fbbf24;
+            background: #f5efe6;
+            color: #8c6d46;
+            border: 1px solid var(--tan-border);
             font-size: 0.78rem;
             font-weight: 700;
-            padding: 0.25rem 0.65rem;
+            padding: 0.25rem 0.7rem;
             border-radius: 999px;
         }
         .project-desc { color: var(--text-muted); margin-bottom: 1rem; font-size: 0.98rem; }
+        .project-preview {
+            width: 100%;
+            max-height: 360px;
+            object-fit: cover;
+            object-position: top;
+            border-radius: 10px;
+            border: 1px solid var(--tan-border);
+            margin-bottom: 1.25rem;
+            display: block;
+        }
         .project-bullets { margin: 0 0 1.25rem 1.2rem; color: var(--text-muted); font-size: 0.93rem; }
-        .project-bullets li { margin-bottom: 0.4rem; }
+        .project-bullets li { margin-bottom: 0.45rem; }
+        .project-bullets code {
+            background: var(--pink-tint);
+            color: #a84d58;
+            padding: 0.1rem 0.35rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
         .tech-stack { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.35rem; }
         .tech-pill {
             font-size: 0.78rem;
-            background: var(--bg);
-            color: var(--accent);
-            padding: 0.25rem 0.65rem;
-            border-radius: 4px;
-            border: 1px solid var(--border);
+            background: var(--sage-tint);
+            color: var(--sage-green);
+            font-weight: 600;
+            padding: 0.28rem 0.7rem;
+            border-radius: 6px;
         }
-        .project-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .project-links { display: flex; gap: 0.85rem; flex-wrap: wrap; }
 
         footer {
-            border-top: 1px solid var(--border);
+            border-top: 1px solid var(--tan-border);
             padding: 2rem 0;
             margin-top: 2rem;
             text-align: center;
             color: var(--text-muted);
             font-size: 0.88rem;
         }
-        @media (max-width: 600px) {
+        @media (max-width: 650px) {
             .hero h1 { font-size: 2.1rem; }
+            .hero-flex { flex-direction: column; text-align: center; }
+            .hero-buttons { justify-content: center; }
             nav { flex-direction: column; gap: 0.75rem; }
         }
     </style>
+
 </head>
 <body>
 <div class="container">
@@ -155,16 +195,22 @@
     </nav>
 
     <header class="hero">
-        <span class="badge">Open to Summer 2027 SWE Internships • Graduating Dec 2027</span>
-        <h1>Backend & Full-Stack Software Developer</h1>
-        <p>
-            Computer Science & Software Development student focused on building scalable Java & Spring Boot microservices, relational databases, and containerized cloud applications.
-        </p>
-        <div class="hero-buttons">
-            <a href="#projects" class="btn btn-primary">View Featured Projects</a>
-            <a href="https://github.com" target="_blank" class="btn btn-secondary">GitHub Profile</a>
+        <div class="hero-flex">
+            <img src="images/Profile.jpeg" alt="Tadiya Brown" class="profile-pic">
+            <div>
+                <span class="badge">Open to Summer 2027 SWE Internships • Graduating Dec 2027</span>
+                <h1>Backend & Full-Stack Software Developer</h1>
+                <p>
+                    Computer Science & Software Development student focused on building scalable Java & Spring Boot microservices, relational databases, and containerized cloud applications.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">View Featured Projects</a>
+                    <a href="https://github.com" target="_blank" class="btn btn-secondary">GitHub Profile</a>
+                </div>
+            </div>
         </div>
     </header>
+
 
     <section id="projects">
         <h2 class="section-title">Featured Projects</h2>
@@ -178,6 +224,8 @@
             <p class="project-desc">
                 Full-stack insurance claims processing portal that evaluates auto and homeowners policy rules, deductibles, and coverage limits in real time.
             </p>
+            <img src="images/Claims.png" alt="ClaimFlow Portal Screenshot" class="project-preview">
+
             <ul class="project-bullets">
                 <li>Architected polymorphic policy evaluation using a <code>CoverageCalculator</code> interface and JPA <code>SINGLE_TABLE</code> inheritance (<code>AutoPolicy</code> & <code>HomePolicy</code>), eliminating conditional branching.</li>
                 <li>Built RESTful APIs with Java <code>record</code> DTOs, centralized <code>@RestControllerAdvice</code> exception handling, and interactive Swagger/OpenAPI documentation.</li>
