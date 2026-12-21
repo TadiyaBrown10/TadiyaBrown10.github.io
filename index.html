@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tadiya Brown | Software Engineering Portfolio</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --surface-hover: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-glow: rgba(56, 189, 248, 0.15);
+            --border: #334155;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+        a { color: var(--accent); text-decoration: none; }
+        .container { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .logo { font-weight: 700; font-size: 1.15rem; color: var(--text-main); letter-spacing: -0.5px; }
+        .nav-links { display: flex; gap: 1.5rem; font-size: 0.95rem; }
+        .nav-links a { color: var(--text-muted); transition: color 0.2s; }
+        .nav-links a:hover { color: var(--text-main); }
+
+        /* Hero Section */
+        .hero { padding: 4.5rem 0 3.5rem; }
+        .badge {
+            display: inline-block;
+            background: var(--accent-glow);
+            color: var(--accent);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            padding: 0.3rem 0.85rem;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+        }
+        .hero h1 { font-size: 2.75rem; line-height: 1.15; letter-spacing: -1px; margin-bottom: 1rem; }
+        .hero p { font-size: 1.12rem; color: var(--text-muted); max-width: 650px; margin-bottom: 2rem; }
+        .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .btn {
+            padding: 0.75rem 1.4rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: transform 0.15s, opacity 0.2s;
+            display: inline-block;
+        }
+        .btn:hover { transform: translateY(-1px); opacity: 0.92; }
+        .btn-primary { background: var(--accent); color: #0f172a; }
+        .btn-secondary { background: var(--surface); color: var(--text-main); border: 1px solid var(--border); }
+
+        /* Sections */
+        section { padding: 2.5rem 0; }
+        .section-title { font-size: 1.4rem; margin-bottom: 1.5rem; letter-spacing: -0.5px; }
+
+        /* Skills Grid */
+        .skills-grid { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+        .skill-tag {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 0.45rem 0.9rem;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            color: var(--text-main);
+        }
+
+        /* Project Cards */
+        .project-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.75rem;
+            margin-bottom: 1.5rem;
+        }
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+        .project-header h3 { font-size: 1.3rem; color: var(--text-main); }
+        .status-live {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+        }
+        .status-wip {
+            background: rgba(251, 191, 36, 0.15);
+            color: #fbbf24;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+        }
+        .project-desc { color: var(--text-muted); margin-bottom: 1rem; font-size: 0.98rem; }
+        .project-bullets { margin: 0 0 1.25rem 1.2rem; color: var(--text-muted); font-size: 0.93rem; }
+        .project-bullets li { margin-bottom: 0.4rem; }
+        .tech-stack { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.35rem; }
+        .tech-pill {
+            font-size: 0.78rem;
+            background: var(--bg);
+            color: var(--accent);
+            padding: 0.25rem 0.65rem;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+        }
+        .project-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 2rem 0;
+            margin-top: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2.1rem; }
+            nav { flex-direction: column; gap: 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <nav>
+        <span class="logo">Tadiya Brown</span>
+        <div class="nav-links">
+            <a href="#projects">Projects</a>
+            <a href="#skills">Tech Stack</a>
+            <a href="https://github.com" target="_blank">GitHub</a>
+            <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <span class="badge">Open to Summer 2027 SWE Internships • Graduating Dec 2027</span>
+        <h1>Backend & Full-Stack Software Developer</h1>
+        <p>
+            Computer Science & Software Development student focused on building scalable Java & Spring Boot microservices, relational databases, and containerized cloud applications.
+        </p>
+        <div class="hero-buttons">
+            <a href="#projects" class="btn btn-primary">View Featured Projects</a>
+            <a href="https://github.com" target="_blank" class="btn btn-secondary">GitHub Profile</a>
+        </div>
+    </header>
+
+    <section id="projects">
+        <h2 class="section-title">Featured Projects</h2>
+
+        <!-- Project 1: ClaimFlow -->
+        <div class="project-card">
+            <div class="project-header">
+                <h3>ClaimFlow — Cloud Insurance Claims Engine</h3>
+                <span class="status-live">● Live in Cloud</span>
+            </div>
+            <p class="project-desc">
+                Full-stack insurance claims processing portal that evaluates auto and homeowners policy rules, deductibles, and coverage limits in real time.
+            </p>
+            <ul class="project-bullets">
+                <li>Architected polymorphic policy evaluation using a <code>CoverageCalculator</code> interface and JPA <code>SINGLE_TABLE</code> inheritance (<code>AutoPolicy</code> & <code>HomePolicy</code>), eliminating conditional branching.</li>
+                <li>Built RESTful APIs with Java <code>record</code> DTOs, centralized <code>@RestControllerAdvice</code> exception handling, and interactive Swagger/OpenAPI documentation.</li>
+                <li>Verified service-layer business rules with JUnit 5 & Mockito unit tests and deployed the Dockerized app backed by a managed AWS RDS PostgreSQL instance.</li>
+            </ul>
+            <div class="tech-stack">
+                <span class="tech-pill">Java 21</span>
+                <span class="tech-pill">Spring Boot 3</span>
+                <span class="tech-pill">PostgreSQL</span>
+                <span class="tech-pill">AWS RDS</span>
+                <span class="tech-pill">Docker</span>
+                <span class="tech-pill">JUnit 5 & Mockito</span>
+                <span class="tech-pill">Swagger / OpenAPI</span>
+            </div>
+            <div class="project-links">
+                <a href="https://onrender.com" target="_blank" class="btn btn-primary">Live Portal</a>
+                <a href="https://onrender.com" target="_blank" class="btn btn-secondary">Swagger API Docs</a>
+                <a href="https://github.com" target="_blank" class="btn btn-secondary">GitHub Repo</a>
+            </div>
+        </div>
+
+        <!-- Project 2: Upcoming 2027 Slot -->
+        <div class="project-card">
+            <div class="project-header">
+                <h3>Real-Time Fraud & Transaction Alert Service</h3>
+                <span class="status-wip">2027 Roadmap</span>
+            </div>
+            <p class="project-desc">
+                Upcoming backend service focusing on JWT authentication, Redis rate-limiting, and automated CI/CD testing pipelines for financial transaction monitoring.
+            </p>
+            <div class="tech-stack">
+                <span class="tech-pill">Java</span>
+                <span class="tech-pill">Spring Security (JWT)</span>
+                <span class="tech-pill">Redis</span>
+                <span class="tech-pill">GitHub Actions CI/CD</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-grid">
+            <span class="skill-tag">PostgreSQL & SQL</span>
+            <span class="skill-tag">AWS (RDS, VPC Security Groups)</span>
+            <span class="skill-tag">Docker & Docker Compose</span>
+            <span class="skill-tag">JUnit 5 & Mockito</span>
+            <span class="skill-tag">HTML5, CSS3 & JavaScript</span>
+            <span class="skill-tag">Git & GitHub</span>
+        </div>
+    </section>
+
+    <footer>
+        Built by Tadiya Brown • Hosted on GitHub Pages
+    </footer>
+</div>
+</body>
+</html>
